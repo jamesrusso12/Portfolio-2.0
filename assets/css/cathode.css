@@ -791,6 +791,7 @@ a.ct-card:focus-visible {
     background: var(--ct-surface);
 }
 .ct-shots figcaption { font-size: .78rem; color: var(--ct-muted); }
+.ct-grid + .ct-shots { margin-top: var(--ct-s2); }
 
 .ct-next {
     display: flex;
@@ -945,6 +946,7 @@ a.ct-card:focus-visible {
     background: var(--ct-ground);
     border-bottom: 1px solid var(--ct-border);
 }
+.ct-proto-media img,
 .ct-proto-media video,
 .ct-proto-media lite-youtube {
     width: 100%;
