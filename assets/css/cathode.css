@@ -543,14 +543,41 @@ a.ct-card:focus-visible {
 }
 .ct-hud .val.is-hot { color: var(--ct-crit); }
 
-.ct-stage { position: relative; aspect-ratio: 16 / 11; display: block; touch-action: manipulation; }
+/* The game scene is dark in both themes, so the card over it needs the dark
+   tokens in both themes too. */
+.ct-stage {
+    --ct-ground:      #0A0C0A;
+    --ct-surface:     #141A13;
+    --ct-border:      #26301F;
+    --ct-border-lit:  #3A4A2E;
+    --ct-text:        #EAF3E4;
+    --ct-muted:       #B4C4AC;
+    --ct-accent:      #9BC848;
+    --ct-glow:        #C6F06A;
+    --ct-accent-line: rgba(155, 200, 72, .32);
+    --ct-on-accent:   #0A0C0A;
+    position: relative;
+    aspect-ratio: 16 / 11;
+    display: block;
+    color: var(--ct-text);
+    touch-action: manipulation;
+}
 .ct-stage canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-    cursor: crosshair;
+    image-rendering: pixelated;      /* 208 x 143 art, scaled up with hard edges */
+}
+.ct-stage canvas:focus { outline: none; }
+/* While driving, a long press must steer rather than scroll or select text. */
+.is-playing .ct-stage canvas {
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .ct-demo-overlay {
@@ -561,43 +588,16 @@ a.ct-card:focus-visible {
     text-align: center;
     padding: var(--ct-s3);
     background: linear-gradient(180deg,
-        color-mix(in srgb, var(--ct-ground) 42%, transparent),
-        color-mix(in srgb, var(--ct-ground) 82%, transparent));
+        color-mix(in srgb, var(--ct-ground) 30%, transparent),
+        color-mix(in srgb, var(--ct-ground) 62%, transparent));
     transition: opacity .28s ease;
 }
 .ct-demo-overlay.is-hidden { opacity: 0; pointer-events: none; }
+@media (max-width: 480px) {
+    /* The card covers most of the scene on a phone, so dim it further. */
+    .ct-demo-overlay { background: color-mix(in srgb, var(--ct-ground) 76%, transparent); }
+}
 .ct-demo-overlay > div { display: flex; flex-direction: column; gap: var(--ct-s1); align-items: center; }
-
-/* Ring of light, drawn rather than imaged. No Xbox artwork is used. */
-.ct-ring {
-    width: 74px; height: 74px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    margin-bottom: var(--ct-s1);
-}
-.ct-ring::before,
-.ct-ring::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    opacity: .9;
-}
-.ct-ring::before { border-top-color: var(--ct-accent); border-right-color: var(--ct-accent); }
-.ct-ring::after {
-    border-bottom-color: var(--ct-accent);
-    border-left-color: var(--ct-accent);
-    animation: ct-spin 5.5s linear infinite;
-}
-.ct-ring i {
-    width: 13px; height: 13px;
-    border-radius: 50%;
-    background: var(--ct-glow);
-    box-shadow: 0 0 16px 3px var(--ct-accent-line);
-}
-@keyframes ct-spin { to { transform: rotate(360deg); } }
 
 .ct-demo-title { font-size: 1.18rem; font-weight: 700; }
 .ct-demo-sub { font-size: .85rem; color: var(--ct-muted); max-width: 34ch; }
@@ -686,7 +686,6 @@ a.ct-card:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ct-ring::after { animation: none; }
     .ct *, .ct *::before, .ct *::after {
         animation-duration: .01ms;
         transition-duration: .01ms;

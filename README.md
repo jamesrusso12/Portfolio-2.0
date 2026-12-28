@@ -1,7 +1,7 @@
-# James Russo — Portfolio
+# James Russo: Portfolio
 
-> **Unity & XR Developer** — Gameplay, VR/MR, and interactive UX.
-> Open to full-time roles. Based in Boise, ID — open to remote or relocation.
+> **Gameplay & XR Developer**: gameplay, VR/MR, and interactive UX.
+> Open to full-time roles. Based in Meridian, ID, open to remote or relocation.
 
 **Live site:** [jamesrusso12.github.io/Portfolio-2.0](https://jamesrusso12.github.io/Portfolio-2.0/)
 
@@ -9,7 +9,7 @@
 
 ## About this repo
 
-This is the source for my personal portfolio — hand-written HTML, CSS, and
+This is the source for my personal portfolio: hand-written HTML, CSS, and
 JavaScript, deployed via GitHub Pages. No build step, no framework. It's meant
 to both *describe* my work and *be* a piece of it: every optimization, a11y
 choice, and visual decision is on display.
@@ -18,9 +18,9 @@ Featured case studies:
 
 | Project | Role | Stack | Platform |
 | --- | --- | --- | --- |
-| **Ghost Defiant** — MR shooter capstone | Solo dev & designer | Unity 6 · C# · Meta AIO SDK v72 | Quest 3 (Mixed Reality) |
-| **Bookshelf Adventures** — iOS AR reader | AR specialist & co-UI designer | SwiftUI · ARKit | iOS |
-| **Finance Simulator** — BSU student tool | Lead interaction designer | HTML · CSS · JS | Web |
+| **Ghost Defiant**: MR shooter, in preparation for the Meta Horizon Store | Solo dev & designer | Unity 6 · C# · Meta XR SDK | Quest 3 and 3S (Mixed Reality) |
+| **Bookshelf Adventures**: iOS AR reader | AR specialist & co-UI designer | SwiftUI · ARKit | iOS |
+| **Finance Simulator**: BSU student tool | Lead interaction designer | HTML · CSS · JS | Web |
 
 Plus seven smaller prototypes (Unreal 5 fighter, Unreal multiplayer target
 range, D3 dashboard, Alexa voice UX, full-stack Halo Maps DB, Unity showcase
@@ -34,8 +34,8 @@ reel, OnRamp AR).
   `web-development.html`, `uiux-design.html`)
 - **Styling:** single CSS file with CSS custom properties for theming
   (light / dark), WCAG AA contrast, `prefers-reduced-motion`, `:focus-visible`
-- **JS:** vanilla where possible — jQuery is only loaded for Owl Carousel
-  on the prototypes reel
+- **JS:** vanilla, no framework. The landing page game, Rustbolt Run, is one
+  canvas script with no libraries or image files
 - **Performance:** videos compressed with ffmpeg (H.264, `+faststart`, scaled
   to 1280 wide), YouTube embeds swapped for
   [`lite-youtube-embed`](https://github.com/paulirish/lite-youtube-embed)
@@ -50,7 +50,7 @@ reel, OnRamp AR).
 ```
 Portfolio-2.0/
 │
-├── index.html                    # landing: hero + playable target demo
+├── index.html                    # landing: hero + Rustbolt Run mini game
 ├── about.html                    # experience, education, stack, influences
 ├── prototypes.html               # eight smaller technical prototypes
 │
@@ -65,7 +65,7 @@ Portfolio-2.0/
 ├── assets/
 │   ├── css/cathode.css           # design tokens + all redesign styles
 │   ├── css/style.css             # legacy stylesheet (galleries)
-│   ├── js/                       # nav, blades, target demo, galleries
+│   ├── js/                       # nav, blades, Rustbolt Run, galleries
 │   ├── img/                      # stills a page references
 │   ├── video/                    # compressed video a page references
 │   └── docs/current-resume.pdf
